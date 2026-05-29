@@ -4,6 +4,61 @@ Références visuelles pour la refonte du site de l'équipe Plonk Floyd (GeoGues
 
 ---
 
+## 0. Site actuel — plonk-floyd.vercel.app
+
+Baseline de la refonte. Next.js 15 + Tailwind CSS v4, dark mode par défaut.
+
+**Style général :** Sombre, glassmorphisme, accents fuchsia/violet. Ambiance déjà cohérente avec l'univers Pink Floyd mais perfectible.
+
+**Palette (dark mode — valeurs CSS réelles)**
+| Variable | Valeur | Rôle |
+|---|---|---|
+| `--background` | `#050505` | Fond principal |
+| `--foreground` | `#ededed` | Texte principal |
+| `--accent-primary` | `#f0abfc` | Accent fuchsia clair |
+| `--accent-secondary` | `#a78bfa` | Violet clair |
+| `--color-surface` | `#ffffff0d` | Panneaux glass |
+
+**Gradient animé de fond**
+```
+background: linear-gradient(-45deg,
+  var(--background),
+  #d946ef26,   /* fuchsia translucide */
+  #8b5cf626,   /* violet translucide */
+  var(--background)
+);
+animation: 15s infinite gradient-move;
+```
+
+**Effets signature existants**
+- `glass-panel` : fond blanc/70% + blur + border grise — panneaux de contenu
+- `rainbow-border` : bordure arc-en-ciel via pseudo `::before` + `mask-image`
+- `text-glow` : `text-shadow: 0 0 10px #d946ef80, 0 0 20px #8b5cf64d`
+- **Rainbow gradient** : `linear-gradient(→, #ef4444, #f97316, #eab308, #22c55e, #3b82f6, #6366f1, #a78bfa)`
+
+**Typographie**
+- **Geist** (police Vercel, variable 100–900) pour tout le site
+- Geist Mono pour les éléments code/stats
+
+**Structure des pages**
+- `/` — Hero logo + tagline + carte saison en cours + grille membres + supporters
+- `/team` — Fiches membres (photo ronde, rôle badge, bio, liens sociaux)
+- `/results` — Résultats par journée
+- `/blog` — Articles
+
+**Ce qui fonctionne bien**
+- Dark mode soigné et cohérent
+- Les `rainbow-border` sur les cartes sont une belle signature visuelle
+- Connexion Discord intégrée
+
+**Points d'amélioration identifiés**
+- Les accents fuchsia/violet sont beaux mais peu liés à l'univers GeoGuessr
+- Pas d'éléments cartographiques/géographiques dans le visuel
+- Le motif prisme Pink Floyd n'est pas encore exploité
+- La section supporters manque de hiérarchie visuelle
+
+---
+
 ## 1. GeoGuessr — geoguessr.com
 
 Le jeu sur lequel on joue. Son identité visuelle est sobre, immersive et centrée sur la carte.
@@ -87,39 +142,50 @@ Le groupe qui a inspiré notre nom. Son site est l'opposé de GeoGuessr : sombre
 
 ## Synthèse — Identité visuelle Plonk Floyd
 
-Fusionner les trois univers pour créer quelque chose de reconnaissable et cohérent.
+Fusionner les quatre univers (site actuel + trois inspirations) de façon cohérente.
 
 ### Principes directeurs
 
 | Principe | Source | Application |
 |---|---|---|
-| **Fond sombre** | GeoGuessr + Pink Floyd | Background `#0d0d0d` ou `#0a0a1a` |
-| **Accent vert** | GeoGuessr | CTAs, scores, éléments interactifs |
-| **Motif prisme** | Pink Floyd | Élément de marque unique — logo, séparateurs, hover effects |
-| **Données lisibles** | La Ligue | Tableaux de classements, stats équipe |
-| **Carte/géo** | GeoGuessr | Visuels hero, illustrations de section |
+| **Fond sombre** | Actuel + GeoGuessr + Pink Floyd | Conserver `#050505`, peut tirer vers `#0a0a1a` (teinte bleue) |
+| **Gradient animé** | Actuel | À conserver, en élargissant la palette vers le vert GeoGuessr |
+| **Glass panels** | Actuel | À conserver et affiner |
+| **Rainbow border** | Actuel | À conserver — lien direct avec le prisme Pink Floyd |
+| **Motif prisme** | Pink Floyd | Renforcer : logo, loader, séparateurs de sections |
+| **Accent vert GeoGuessr** | GeoGuessr | Ajouter en complément du fuchsia pour les CTAs/scores |
+| **Données lisibles** | La Ligue | Tableaux classements, stats équipe en dark bien contrasté |
+| **Éléments cartographiques** | GeoGuessr | Silhouettes de pays, globe ou carte en visuels hero |
 
-### Palette recommandée
+### Palette recommandée (évolution de l'existant)
 
+```css
+/* Dark mode — évolution de la palette actuelle */
+--background:       #050505;        /* conservé */
+--foreground:       #ededed;        /* conservé */
+
+/* Accents : garder le fuchsia + ajouter le vert geo */
+--accent-primary:   #f0abfc;        /* fuchsia — conservé */
+--accent-secondary: #a78bfa;        /* violet — conservé */
+--accent-geo:       #4db37e;        /* vert GeoGuessr — nouveau */
+--accent-gold:      #f5c518;        /* or — classements/podiums */
+
+/* Spectre prisme (renforcement du rainbow-border existant) */
+--prism-red:        #ef4444;
+--prism-orange:     #f97316;
+--prism-yellow:     #eab308;
+--prism-green:      #22c55e;
+--prism-blue:       #3b82f6;
+--prism-indigo:     #6366f1;
+--prism-violet:     #a78bfa;
 ```
---color-bg:         #0a0a1a
---color-surface:    #12122a
---color-primary:    #4db37e   /* vert GeoGuessr */
---color-gold:       #f5c518   /* classements */
---color-text:       #ffffff
---color-muted:      #8888aa
---color-prism-1:    #e63946   /* rouge spectre */
---color-prism-2:    #f4a261   /* orange */
---color-prism-3:    #4db37e   /* vert (même que primary) */
---color-prism-4:    #457b9d   /* bleu */
---color-prism-5:    #6a4c93   /* violet */
-```
 
-### Typographie recommandée
-- **Titres :** Police géométrique bold (ex: [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk)) avec option d'un serif pour les grandes accroches
-- **Corps :** Inter ou DM Sans — lisibilité optimale pour les tableaux et stats
+### Typographie
+- **Geist** (déjà en place) — à conserver, c'est un excellent choix
+- Envisager **Geist Mono** pour les scores/coordonnées GPS (déjà chargé)
 
-### Éléments de marque distinctifs
-- Le **prisme** comme motif fil rouge : peut diviser des sections, animer un loader, servir de favicon
-- Une **carte stylisée** (silhouette pays reconnaissables) en fond de hero
-- Le **vert GeoGuessr** comme couleur d'action pour maintenir la cohérence avec l'écosystème du jeu
+### Éléments de marque à développer
+- Le **rainbow-border** est déjà le motif prisme — le renforcer sur les éléments hero
+- Ajouter des **silhouettes de pays** ou d'un globe en arrière-plan de sections
+- Remplacer le `text-glow` fuchsia par une version qui joue avec le **gradient arc-en-ciel** sur certains titres
+- Utiliser `--accent-geo` pour les CTAs liés aux résultats et classements (cohérence avec GeoGuessr)
